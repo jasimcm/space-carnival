@@ -179,6 +179,30 @@
     .call-body::after { height: 44px; background-size: 44px 44px; }
   }
 
+  /* ---------- badge competition strip ---------- */
+  .badge-call { padding: 0 24px 72px; margin-top: -28px; }
+  .badge-strip {
+    max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 20px 26px;
+    background: #24407f; color: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 7px 0 var(--ink);
+    text-decoration: none; transform: rotate(.6deg); transition: transform .2s, box-shadow .2s;
+  }
+  .badge-strip:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 10px 0 var(--ink); }
+  .badge-strip:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+  .badge-strip .call-tag { flex: none; background: var(--yellow); color: var(--ink); }
+  .badge-strip .call-tag i { background: #16a34a; }
+  .bs-text { display: flex; flex-direction: column; gap: 3px; }
+  .bs-text b { font-weight: 800; font-size: 22px; letter-spacing: -.03em; line-height: 1.15; }
+  .bs-text span { font-weight: 500; font-size: 15px; color: var(--cream); }
+  .badge-strip em { margin-left: auto; font-style: normal; font-weight: 800; font-size: 28px; color: var(--yellow); }
+  @media (max-width: 760px) {
+    .badge-call { padding: 0 16px 48px; margin-top: -16px; }
+    .badge-strip { flex-wrap: wrap; gap: 10px 14px; padding: 18px; }
+    .bs-text { flex-basis: 100%; order: 2; }
+    .bs-text b { font-size: 19px; }
+    .bs-text span { font-size: 14px; }
+    .badge-strip em { order: 1; }
+  }
+
   /* ---------- print your ticket ---------- */
   .tix { position: relative; padding: 40px 24px 40px; }
   .tix-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
@@ -436,6 +460,14 @@
     </div>
   </section>
 
+  <section class="badge-call" id="badge">
+    <a class="badge-strip" href="badge/">
+      <span class="call-tag"><i aria-hidden="true"></i>Open</span>
+      <span class="bs-text"><b>PCB Badge Design Competition</b><span>Design the badge every attendee solders. PCB partner: Lion Circuits.</span></span>
+      <em aria-hidden="true">→</em>
+    </a>
+  </section>
+
   <section class="tix" id="ticket">
     <div class="events-head">
       <h2>print your ticket</h2>
@@ -453,6 +485,7 @@
             <label class="chip"><input type="checkbox" name="ev" value="Women's Football" data-when="13 Dec"><span>Women's Football · 13 Dec</span></label>
             <label class="chip"><input type="checkbox" name="ev" value="Esports" data-when="16–17 Dec"><span>Esports · 16–17 Dec</span></label>
             <label class="chip"><input type="checkbox" name="ev" value="Workshops" data-when="19–20 Dec"><span>Workshops · 19–20 Dec</span></label>
+            <label class="chip"><input type="checkbox" name="ev" value="Badge Competition" data-when="open now"><span>Badge Competition</span></label>
           </div>
         </fieldset>
         <button class="print" type="submit">Print my ticket</button>
