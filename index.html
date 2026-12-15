@@ -141,46 +141,49 @@
   .snd.off .wave { display: none; } .snd.off .x { display: inline; }
   .confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
-  /* ---------- call for workshops: the lime poster with its blue checked floor ---------- */
-  .call { padding: 8px 24px 72px; }
-  .call-card {
-    --lime: #61e013; --blue: #1d4fd8;
-    position: relative; max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    background: var(--lime); color: var(--ink); border: 3px solid var(--ink); border-radius: 26px; overflow: hidden;
-    box-shadow: 0 9px 0 var(--ink); transform: rotate(-.8deg);
+  /* ---------- workshops: lime tickets on a blue checked floor, like the call-for-workshops poster ---------- */
+  .ws { --lime: #61e013; --blue: #1d4fd8; padding: 8px 24px 80px; }
+  .ws-wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 44px; }
+  .ws-day h3 { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; font-weight: 800; font-size: 26px; letter-spacing: -.03em; }
+  .ws-day h3 small { font-weight: 600; font-size: 15px; color: var(--cream); }
+  .ws-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .ws-card {
+    display: flex; flex-direction: column; overflow: hidden; background: var(--lime); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink);
+    --rot: -.8deg; transform: rotate(var(--rot)); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .2s;
   }
-  .call-card img { display: block; width: 100%; height: 100%; object-fit: cover; border-right: 3px solid var(--ink); }
-  .call-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 44px 48px 92px; }
-  /* the checked floor from the poster */
-  .call-body::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; border-top: 3px solid var(--ink);
-    background: repeating-conic-gradient(var(--blue) 0 25%, var(--lime) 0 50%) 0 0 / 56px 56px;
+  .ws-card:nth-child(3n+2) { --rot: .7deg; }
+  .ws-card:nth-child(3n) { --rot: -.3deg; }
+  .ws-card:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 0 11px 0 var(--ink); }
+  .ws-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 3px solid var(--ink); }
+  .ws-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 16px 16px 46px; }
+  /* a strip of the poster's checked floor along the bottom */
+  .ws-body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; border-top: 3px solid var(--ink); background: repeating-conic-gradient(var(--blue) 0 25%, var(--lime) 0 50%) 0 0 / 22px 22px; }
+  .ws-card time { padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 12.5px; letter-spacing: .01em; }
+  .ws-card h4 { margin-top: 12px; font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere; }
+  .ws-card p { margin-top: 4px; font: 400 15px/1.5 "Homemade Apple", cursive; color: var(--blue); }
+  .ws-go {
+    margin: 16px 0 6px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px;
+    border: 2.5px solid var(--ink); border-radius: 12px; background: var(--yellow); color: var(--ink);
+    font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 4px 0 var(--ink); transition: transform .15s, box-shadow .15s;
   }
-  .call-tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; }
-  .call-tag i { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); animation: blink 1.4s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity: .25; } }
-  .call-body h2 { margin: 16px 0 10px; font: 400 clamp(50px, 6vw, 84px)/1.2 "Homemade Apple", cursive; color: var(--blue); transform: rotate(-3deg); transform-origin: 0 50%; }
-  .call-body h2 span { display: block; font: 800 .42em/1 Poppins, sans-serif; letter-spacing: -.03em; color: var(--ink); }
-  .call-body p:not(.call-tag) { max-width: 520px; margin-top: 12px; font-weight: 600; font-size: 16px; line-height: 1.55; }
-  .call-go {
-    margin-top: 24px; display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px;
-    border: 3px solid var(--ink); border-radius: 14px; background: var(--yellow); color: var(--ink);
-    font-weight: 800; font-size: 17px; text-decoration: none; box-shadow: 0 6px 0 var(--ink); transition: transform .15s, box-shadow .15s;
-  }
-  .call-go:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink); }
-  .call-go:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
-  .call-go:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
-  @media (max-width: 760px) {
-    .call { padding: 0 16px 48px; }
-    .call-card { grid-template-columns: 1fr; transform: rotate(-.5deg); }
-    .call-card img { height: auto; aspect-ratio: 1; object-position: 50% 30%; border-right: 0; border-bottom: 3px solid var(--ink); }
-    .call-body { padding: 26px 22px 76px; }
-    .call-body p:not(.call-tag) { font-size: 15px; }
-    .call-body::after { height: 44px; background-size: 44px 44px; }
+  a.ws-go:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
+  a.ws-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  a.ws-go:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .ws-soon { background: rgba(255, 255, 255, .55); box-shadow: none; font-weight: 600; }
+  @media (max-width: 560px) {
+    .ws { padding: 0 16px 56px; }
+    .ws-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ws-body { padding: 12px 12px 36px; }
+    .ws-body::after { height: 16px; background-size: 16px 16px; }
+    .ws-card time { font-size: 10.5px; padding: 2px 8px; }
+    .ws-card h4 { font-size: 16px; margin-top: 8px; }
+    .ws-card p { font-size: 12px; }
+    .ws-go { padding: 6px 10px; font-size: 12.5px; margin-top: 10px; border-radius: 10px; box-shadow: 0 3px 0 var(--ink); }
   }
 
   /* ---------- badge competition strip ---------- */
-  .badge-call { padding: 0 24px 72px; margin-top: -28px; }
+  .badge-call { padding: 0 24px 72px; }
   .badge-strip {
     max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 20px 26px;
     background: #24407f; color: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 7px 0 var(--ink);
@@ -188,6 +191,9 @@
   }
   .badge-strip:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 10px 0 var(--ink); }
   .badge-strip:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+  .call-tag { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+  .call-tag i { width: 9px; height: 9px; border-radius: 50%; animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
   .badge-strip .call-tag { flex: none; background: var(--yellow); color: var(--ink); }
   .badge-strip .call-tag i { background: #16a34a; }
   .bs-text { display: flex; flex-direction: column; gap: 3px; }
@@ -195,7 +201,7 @@
   .bs-text span { font-weight: 500; font-size: 15px; color: var(--cream); }
   .badge-strip em { margin-left: auto; font-style: normal; font-weight: 800; font-size: 28px; color: var(--yellow); }
   @media (max-width: 760px) {
-    .badge-call { padding: 0 16px 48px; margin-top: -16px; }
+    .badge-call { padding: 0 16px 48px; }
     .badge-strip { flex-wrap: wrap; gap: 10px 14px; padding: 18px; }
     .bs-text { flex-basis: 100%; order: 2; }
     .bs-text b { font-size: 19px; }
@@ -373,8 +379,8 @@
     </div>
 
     <a class="sticker fade" href="#workshops">
-      <b>Call for Workshops</b>
-      <small><i aria-hidden="true"></i>Open · come teach<em aria-hidden="true">→</em></small>
+      <b>17 Workshops · Dec 19 &amp; 20</b>
+      <small><i aria-hidden="true"></i>Seats open · pick one<em aria-hidden="true">→</em></small>
     </a>
 
     <a class="cue" href="#events">the tournaments <span aria-hidden="true">↓</span></a>
@@ -447,16 +453,160 @@
 
   </main>
 
-  <section class="call" id="workshops">
-    <div class="call-card">
-      <img src="assets/events/workshops.webp" alt="Call for workshops poster: a crayon desk with a plant, a coffee pot and paints on a blue checked floor" loading="lazy" width="720" height="960">
-      <div class="call-body">
-        <p class="call-tag"><i aria-hidden="true"></i>Open now</p>
-        <h2><span>call for</span> workshops</h2>
-        <p>Have a skill, an idea, or something you love teaching? This is your cue. We're looking for people who want to share what they know, introduce something new, and get others learning by doing.</p>
-        <p>Design, art, craft, science and everything in between: we're open to any workshop that sparks curiosity and leaves people with something new to explore.</p>
-        <a class="call-go" href="https://chodhyam.tinkerhub.org/p/workshopsforcarnival" target="_blank" rel="noopener">Propose a workshop <span aria-hidden="true">↗</span></a>
+  <section class="ws" id="workshops">
+    <div class="events-head">
+      <h2>the workshops</h2>
+      <p>Seventeen hands-on workshops across the carnival weekend, from pipe cleaners to power tools. Pick one and grab a seat.</p>
+    </div>
+    <div class="ws-wrap">
+      <!-- workshops:start -->
+      <div class="ws-day">
+        <h3>Sat · 19 Dec <small>16 workshops</small></h3>
+        <div class="ws-grid">
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/9ewublg160.webp" alt="Poster for What&#x27;s the Twist?" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T10:00">10 am – 12 pm</time>
+            <h4>What&#x27;s the Twist?</h4>
+            <p>Pipe Cleaner Craft Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/9EWUBLG160" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/a64zd3pz93.webp" alt="Poster for First Push" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T10:00">10 am – 1 pm</time>
+            <h4>First Push</h4>
+            <p>Skateboarding Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/A64ZD3PZ93" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/rxnxzgi432.webp" alt="Poster for #JustWokeUpLikeThis" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T10:00">10 am – 12 pm</time>
+            <h4>#JustWokeUpLikeThis</h4>
+            <p>Makeup Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/RXNXZGI432" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/4khkgcj64f.webp" alt="Poster for Make Your Own Coaster" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T11:00">11 am – 1 pm</time>
+            <h4>Make Your Own Coaster</h4>
+            <p>Resin Art Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/4KHKGCJ64F" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/ge8u7vkzzq.webp" alt="Poster for Napkin to Narrative" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T12:00">12 pm – 2 pm</time>
+            <h4>Napkin to Narrative</h4>
+            <p>Script Writing Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/GE8U7VKZZQ" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/qjfz8iwjpa.webp" alt="Poster for Bottle Got Art" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T13:00">1 pm – 3 pm</time>
+            <h4>Bottle Got Art</h4>
+            <p>Bottle Art Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/QJFZ8IWJPA" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/3c24jbbgbf.webp" alt="Poster for Your Name, Your Type" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T14:00">2 pm – 4 pm</time>
+            <h4>Your Name, Your Type</h4>
+            <p>Typography Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/3C24JBBGBF" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/upijcseapf.webp" alt="Poster for Get Lit" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T14:00">2 pm – 4 pm</time>
+            <h4>Get Lit</h4>
+            <p>Candle Making Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/UPIJCSEAPF" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/k0vuk3grkg.webp" alt="Poster for Brew Curious" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T14:00">2 pm – 4 pm</time>
+            <h4>Brew Curious</h4>
+            <p>Coffee Making Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/K0VUK3GRKG" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/lo58bvm5ps.webp" alt="Poster for Craft Your Signature Scent" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T15:00">3 pm – 5 pm</time>
+            <h4>Craft Your Signature Scent</h4>
+            <p>Perfume Making Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/LO58BVM5PS" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/eefv0ibxq4.webp" alt="Poster for Charmify" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T16:00">4 pm – 6 pm</time>
+            <h4>Charmify</h4>
+            <p>Clay Charm Making Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/EEFV0IBXQ4" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/ksdmb5ud3p.webp" alt="Poster for Absolute Balloonary" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T16:00">4 pm – 6 pm</time>
+            <h4>Absolute Balloonary</h4>
+            <p>Balloon Modelling Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/KSDMB5UD3P" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/gtsuzl5itg.webp" alt="Poster for Strings &amp; Circles" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T17:00">5 pm – 7 pm</time>
+            <h4>Strings &amp; Circles</h4>
+            <p>Guitar Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/GTSUZL5ITG" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/6vy1r33yxi.webp" alt="Poster for Projection Mapping 101" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T21:00">9 pm – 11 pm</time>
+            <h4>Projection Mapping 101</h4>
+            <p>Projection Mapping Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/6VY1R33YXI" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/eufc57myz4.webp" alt="Poster for MUKHA - The Art of Becoming" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T21:00">9 pm – 11 pm</time>
+            <h4>MUKHA - The Art of Becoming</h4>
+            <p>Mask Making Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/EUFC57MYZ4" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/f0hc4uwisg.webp" alt="Poster for Sparks Fly" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-19T22:00">10 pm – 11:30 pm</time>
+            <h4>Sparks Fly</h4>
+            <p>Power Tools Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/F0HC4UWISG" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        </div>
       </div>
+      <div class="ws-day">
+        <h3>Sun · 20 Dec <small>1 workshop</small></h3>
+        <div class="ws-grid">
+        <article class="ws-card has-poster">
+          <img src="assets/workshops/8bh8jsqteg.webp" alt="Poster for Letters from the North Pole" loading="lazy" width="600" height="338"><div class="ws-body">
+            <time datetime="2026-12-20T14:00">2 pm – 5 pm</time>
+            <h4>Letters from the North Pole</h4>
+            <p>Acrylic Painting Workshop</p>
+            <a class="ws-go" href="https://tinkerhub.org/events/8BH8JSQTEG" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        </div>
+      </div>
+      <!-- workshops:end -->
     </div>
   </section>
 
