@@ -65,8 +65,69 @@ def planner(ws):
           <div class="tl-grid" style="--cols:{cols};--rows:{len(rooms)}">
             {body}
           </div>
-        </div>
-        <p class="tl-hint" aria-hidden="true">swipe to see the whole day →</p>'''
+        </div>'''
+
+
+SHORT = {'Conference Room': 'Conf. Room'}
+BREAKS = {'Narrative': 'Narra|tive', 'Signature': 'Signa|ture', 'Balloonary': 'Balloon|ary', 'Charmify': 'Charm|ify',
+          'Projection': 'Projec|tion', 'Becoming': 'Becom|ing', '#JustWokeUpLikeThis': '#Just|Woke|Up|Like|This',
+          'Typography': 'Typo|graphy', 'Painting': 'Paint|ing'}
+
+
+def soft(name):
+    """Escape a name and add soft hyphens to long words so narrow timetable columns break them cleanly."""
+    out = []
+    for word in name.split(' '):
+        w = BREAKS.get(word)
+        if w is None and len(word) > 8:
+            w = word[:len(word) // 2] + '|' + word[len(word) // 2:]
+        out.append('&shy;'.join(e(part) for part in (w or word).split('|')))
+    return ' '.join(out)
+
+
+def planner_v(ws):
+    """For narrower screens: rooms across the top, time running down, so workshops on at
+    the same time share a row. Stretches of time with nothing on fold into one short row."""
+    first = min(mins(w['start']) for w in ws) // 60 * 60
+    last = -(-max(mins(w['end']) for w in ws) // 30) * 30
+    rooms = [r for r in ROOMS if any(w['room'] == r for w in ws)] + \
+            sorted({w['room'] for w in ws} - set(ROOMS))
+    slots = list(range(first, last, 30))
+    busy = [any(mins(w['start']) <= t < mins(w['end']) for w in ws) for t in slots]
+    row_of, rows, r, i = {}, [], 2, 0          # row 1 holds the room names
+    while i < len(slots):
+        if busy[i]:
+            row_of[slots[i]] = r; rows.append(('slot', slots[i], r)); r += 1; i += 1
+        else:
+            j = i
+            while j < len(slots) and not busy[j]:
+                row_of[slots[j]] = r; j += 1
+            rows.append(('gap', slots[i], r, slots[j] if j < len(slots) else last)); r += 1; i = j
+    row_of[last] = r
+    hm = lambda m: f'{m // 60:02d}:{m % 60:02d}'
+    parts = ['<span class="tv-corner" aria-hidden="true"></span>']
+    for c, room in enumerate(rooms, start=2):
+        parts.append(f'<span class="tv-room" style="grid-column:{c}">{e(SHORT.get(room, room))}</span>')
+    for row in rows:
+        if row[0] == 'slot':
+            _, t, rr = row
+            if t % 60 == 0:
+                parts.append(f'<span class="tv-hour" style="grid-row:{rr}">{t12(hm(t))}</span>')
+                parts.append(f'<i class="tv-line" style="grid-row:{rr}" aria-hidden="true"></i>')
+        else:
+            _, t, rr, t2 = row
+            parts.append(f'<span class="tv-gap" style="grid-row:{rr}">{t12(hm(t), False)}–{t12(hm(t2))} · nothing scheduled</span>')
+    for w in ws:
+        c = rooms.index(w['room']) + 2
+        parts.append(
+            f'<a class="tv-item" href="#{anchor(w)}" style="grid-column:{c};grid-row:{row_of[mins(w["start"])]}/{row_of[mins(w["end"])] if mins(w["end"]) in row_of else row_of[mins(w["end"]) - 30] + 1}">'
+            f'<b>{soft(w["name"])}</b><small>{t12(w["start"], False)}–{t12(w["end"])}</small></a>')
+    body = '\n            '.join(parts)
+    return f'''        <div class="tv" role="region" aria-label="Workshop timetable by room">
+          <div class="tv-grid" style="--rooms:{len(rooms)};--rows:{r - 2}">
+            {body}
+          </div>
+        </div>'''
 
 
 def card(w, day):
@@ -101,7 +162,7 @@ def build(items):
         cards = '\n'.join(card(w, ws) for w in ws)
         out.append(f'''      <div class="ws-day">
         <h3>{label} <small>{n} workshop{"s" if n != 1 else ""}</small></h3>
-{planner(ws) if n > 1 else ""}
+{planner(ws) + chr(10) + planner_v(ws) if n > 1 else ""}
         <div class="ws-grid">
 {cards}
         </div>

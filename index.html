@@ -203,12 +203,43 @@
   .tl-item b { font-weight: 800; font-size: 12.5px; line-height: 1.2; overflow-wrap: anywhere; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .tl-item small { font-weight: 600; font-size: 11.5px; white-space: nowrap; }
   .tl-item:hover, .tl-item:focus-visible { background: var(--yellow); color: var(--ink); transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); outline: none; }
-  .tl-hint { display: none; margin: -20px 0 24px; font-weight: 600; font-size: 13px; color: var(--cream); }
+  /* narrower screens: the same plan turned on its side, time running down and rooms across */
+  .tv { display: none; margin: 0 0 30px; border: 3px solid var(--ink); border-radius: 18px; background: var(--cream); color: var(--ink); box-shadow: 0 6px 0 var(--ink); overflow: hidden; }
+  .tv-grid {
+    display: grid; padding: 0 8px 8px 0;
+    grid-template-columns: 52px repeat(var(--rooms), minmax(0, 1fr));
+    grid-template-rows: 52px repeat(var(--rows), minmax(30px, auto));
+  }
+  .tv-corner { grid-row: 1; grid-column: 1; }
+  .tv-room { grid-row: 1; align-self: center; padding: 0 4px; text-align: center; font-weight: 800; font-size: 13px; line-height: 1.15; border-bottom: 3px solid var(--ink); align-self: stretch; display: flex; align-items: center; justify-content: center; }
+  .tv-corner { border-bottom: 3px solid var(--ink); }
+  .tv-hour { grid-column: 1; padding: 4px 0 0 10px; font-weight: 800; font-size: 12px; white-space: nowrap; }
+  .tv-line { grid-column: 2 / -1; border-top: 1.5px dashed rgba(15, 15, 30, .22); }
+  .tv-gap { grid-column: 1 / -1; align-self: center; margin: 6px 0 6px 10px; padding: 5px 10px; border-radius: 999px; background: rgba(0, 0, 0, .06); font-weight: 600; font-size: 12px; justify-self: start; }
+  .tv-item {
+    z-index: 1; margin: 3px; padding: 7px 7px; display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    background: var(--violet); color: #fff; border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink);
+    text-decoration: none; transition: transform .15s, background .15s, box-shadow .15s;
+  }
+  .tv-item b { font-weight: 800; font-size: 13px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+  .tv-item small { font-weight: 600; font-size: 11.5px; }
+  .tv-item:hover, .tv-item:focus-visible { background: var(--yellow); color: var(--ink); transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); outline: none; }
+  @media (max-width: 1000px) {
+    .tl { display: none; }
+    .tv { display: block; }
+  }
+  @media (max-width: 560px) {
+    .tv-grid { grid-template-columns: 34px repeat(var(--rooms), minmax(0, 1fr)); padding-right: 3px; grid-template-rows: 46px repeat(var(--rows), minmax(28px, auto)); }
+    .tv-room { font-size: 10.5px; padding: 0 2px; }
+    .tv-hour { font-size: 9.5px; padding-left: 4px; }
+    .tv-item { margin: 2px 1.5px; padding: 5px 3px 5px 4px; border-radius: 9px; border-width: 2px; box-shadow: 0 2px 0 var(--ink); }
+    .tv-item b { font-size: 10px; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+    .tv-item small { font-size: 9.5px; }
+  }
   @media (max-width: 560px) {
     .ws { padding: 56px 16px 56px; }
     .tl-grid { min-width: 900px; grid-template-columns: 96px repeat(var(--cols), minmax(28px, 1fr)); grid-template-rows: 34px repeat(var(--rows), 86px); }
     .tl-room { font-size: 12.5px; padding: 0 8px 0 10px; }
-    .tl-hint { display: block; }
     .tl-item b { -webkit-line-clamp: 3; font-size: 12px; }
     .ws-room { font-size: 12.5px; }
     .ws-clash { font-size: 11.5px; }
@@ -511,7 +542,57 @@
             <a class="tl-item" href="#ws-f0hc4uwisg" style="grid-row:6;grid-column:26/29"><b>Sparks Fly</b><small>10–11:30 pm</small></a>
           </div>
         </div>
-        <p class="tl-hint" aria-hidden="true">swipe to see the whole day →</p>
+        <div class="tv" role="region" aria-label="Workshop timetable by room">
+          <div class="tv-grid" style="--rooms:5;--rows:24">
+            <span class="tv-corner" aria-hidden="true"></span>
+            <span class="tv-room" style="grid-column:2">MakerSpace</span>
+            <span class="tv-room" style="grid-column:3">Couch Corner</span>
+            <span class="tv-room" style="grid-column:4">Conf. Room</span>
+            <span class="tv-room" style="grid-column:5">Event Hall</span>
+            <span class="tv-room" style="grid-column:6">Car Parking</span>
+            <span class="tv-hour" style="grid-row:2">10 am</span>
+            <i class="tv-line" style="grid-row:2" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:4">11 am</span>
+            <i class="tv-line" style="grid-row:4" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:6">12 pm</span>
+            <i class="tv-line" style="grid-row:6" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:8">1 pm</span>
+            <i class="tv-line" style="grid-row:8" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:10">2 pm</span>
+            <i class="tv-line" style="grid-row:10" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:12">3 pm</span>
+            <i class="tv-line" style="grid-row:12" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:14">4 pm</span>
+            <i class="tv-line" style="grid-row:14" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:16">5 pm</span>
+            <i class="tv-line" style="grid-row:16" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:18">6 pm</span>
+            <i class="tv-line" style="grid-row:18" aria-hidden="true"></i>
+            <span class="tv-gap" style="grid-row:20">7–9 pm · nothing scheduled</span>
+            <span class="tv-hour" style="grid-row:21">9 pm</span>
+            <i class="tv-line" style="grid-row:21" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:23">10 pm</span>
+            <i class="tv-line" style="grid-row:23" aria-hidden="true"></i>
+            <span class="tv-hour" style="grid-row:25">11 pm</span>
+            <i class="tv-line" style="grid-row:25" aria-hidden="true"></i>
+            <a class="tv-item" href="#ws-rxnxzgi432" style="grid-column:2;grid-row:2/6"><b>#Just&shy;Woke&shy;Up&shy;Like&shy;This</b><small>10–12 pm</small></a>
+            <a class="tv-item" href="#ws-9ewublg160" style="grid-column:4;grid-row:2/6"><b>What&#x27;s the Twist?</b><small>10–12 pm</small></a>
+            <a class="tv-item" href="#ws-a64zd3pz93" style="grid-column:6;grid-row:2/8"><b>First Push</b><small>10–1 pm</small></a>
+            <a class="tv-item" href="#ws-4khkgcj64f" style="grid-column:5;grid-row:4/8"><b>Make Your Own Coaster</b><small>11–1 pm</small></a>
+            <a class="tv-item" href="#ws-ge8u7vkzzq" style="grid-column:4;grid-row:6/10"><b>Napkin to Narra&shy;tive</b><small>12–2 pm</small></a>
+            <a class="tv-item" href="#ws-qjfz8iwjpa" style="grid-column:5;grid-row:8/12"><b>Bottle Got Art</b><small>1–3 pm</small></a>
+            <a class="tv-item" href="#ws-k0vuk3grkg" style="grid-column:2;grid-row:10/14"><b>Brew Curious</b><small>2–4 pm</small></a>
+            <a class="tv-item" href="#ws-upijcseapf" style="grid-column:3;grid-row:10/14"><b>Get Lit</b><small>2–4 pm</small></a>
+            <a class="tv-item" href="#ws-3c24jbbgbf" style="grid-column:4;grid-row:10/14"><b>Your Name, Your Type</b><small>2–4 pm</small></a>
+            <a class="tv-item" href="#ws-lo58bvm5ps" style="grid-column:5;grid-row:12/16"><b>Craft Your Signa&shy;ture Scent</b><small>3–5 pm</small></a>
+            <a class="tv-item" href="#ws-ksdmb5ud3p" style="grid-column:2;grid-row:14/18"><b>Absolute Balloon&shy;ary</b><small>4–6 pm</small></a>
+            <a class="tv-item" href="#ws-eefv0ibxq4" style="grid-column:4;grid-row:14/18"><b>Charm&shy;ify</b><small>4–6 pm</small></a>
+            <a class="tv-item" href="#ws-gtsuzl5itg" style="grid-column:5;grid-row:16/20"><b>Strings &amp; Circles</b><small>5–7 pm</small></a>
+            <a class="tv-item" href="#ws-eufc57myz4" style="grid-column:4;grid-row:21/25"><b>MUKHA - The Art of Becom&shy;ing</b><small>9–11 pm</small></a>
+            <a class="tv-item" href="#ws-6vy1r33yxi" style="grid-column:5;grid-row:21/25"><b>Projec&shy;tion Mapping 101</b><small>9–11 pm</small></a>
+            <a class="tv-item" href="#ws-f0hc4uwisg" style="grid-column:6;grid-row:23/26"><b>Sparks Fly</b><small>10–11:30 pm</small></a>
+          </div>
+        </div>
         <div class="ws-grid">
           <article class="ws-card" id="ws-rxnxzgi432">
             <img src="assets/workshops/rxnxzgi432.webp" alt="Poster for #JustWokeUpLikeThis" loading="lazy" width="600" height="338"><div class="ws-body">
