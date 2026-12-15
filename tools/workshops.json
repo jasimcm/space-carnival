@@ -6,7 +6,8 @@
   "name": "What's the Twist?",
   "kind": "Pipe Cleaner Craft Workshop",
   "link": "https://tinkerhub.org/events/9EWUBLG160",
-  "poster": "assets/workshops/9ewublg160.webp"
+  "poster": "assets/workshops/9ewublg160.webp",
+  "room": "Conference Room"
  },
  {
   "day": "2026-12-19",
@@ -15,7 +16,8 @@
   "name": "First Push",
   "kind": "Skateboarding Workshop",
   "link": "https://tinkerhub.org/events/A64ZD3PZ93",
-  "poster": "assets/workshops/a64zd3pz93.webp"
+  "poster": "assets/workshops/a64zd3pz93.webp",
+  "room": "Car Parking"
  },
  {
   "day": "2026-12-19",
@@ -24,7 +26,8 @@
   "name": "#JustWokeUpLikeThis",
   "kind": "Makeup Workshop",
   "link": "https://tinkerhub.org/events/RXNXZGI432",
-  "poster": "assets/workshops/rxnxzgi432.webp"
+  "poster": "assets/workshops/rxnxzgi432.webp",
+  "room": "MakerSpace"
  },
  {
   "day": "2026-12-19",
@@ -33,7 +36,8 @@
   "name": "Make Your Own Coaster",
   "kind": "Resin Art Workshop",
   "link": "https://tinkerhub.org/events/4KHKGCJ64F",
-  "poster": "assets/workshops/4khkgcj64f.webp"
+  "poster": "assets/workshops/4khkgcj64f.webp",
+  "room": "Event Hall"
  },
  {
   "day": "2026-12-19",
@@ -42,7 +46,8 @@
   "name": "Napkin to Narrative",
   "kind": "Script Writing Workshop",
   "link": "https://tinkerhub.org/events/GE8U7VKZZQ",
-  "poster": "assets/workshops/ge8u7vkzzq.webp"
+  "poster": "assets/workshops/ge8u7vkzzq.webp",
+  "room": "Conference Room"
  },
  {
   "day": "2026-12-19",
@@ -51,7 +56,8 @@
   "name": "Bottle Got Art",
   "kind": "Bottle Art Workshop",
   "link": "https://tinkerhub.org/events/QJFZ8IWJPA",
-  "poster": "assets/workshops/qjfz8iwjpa.webp"
+  "poster": "assets/workshops/qjfz8iwjpa.webp",
+  "room": "Event Hall"
  },
  {
   "day": "2026-12-19",
@@ -60,7 +66,8 @@
   "name": "Your Name, Your Type",
   "kind": "Typography Workshop",
   "link": "https://tinkerhub.org/events/3C24JBBGBF",
-  "poster": "assets/workshops/3c24jbbgbf.webp"
+  "poster": "assets/workshops/3c24jbbgbf.webp",
+  "room": "Conference Room"
  },
  {
   "day": "2026-12-19",
@@ -69,7 +76,8 @@
   "name": "Get Lit",
   "kind": "Candle Making Workshop",
   "link": "https://tinkerhub.org/events/UPIJCSEAPF",
-  "poster": "assets/workshops/upijcseapf.webp"
+  "poster": "assets/workshops/upijcseapf.webp",
+  "room": "Couch Corner"
  },
  {
   "day": "2026-12-19",
@@ -78,7 +86,8 @@
   "name": "Brew Curious",
   "kind": "Coffee Making Workshop",
   "link": "https://tinkerhub.org/events/K0VUK3GRKG",
-  "poster": "assets/workshops/k0vuk3grkg.webp"
+  "poster": "assets/workshops/k0vuk3grkg.webp",
+  "room": "MakerSpace"
  },
  {
   "day": "2026-12-19",
@@ -87,7 +96,8 @@
   "name": "Craft Your Signature Scent",
   "kind": "Perfume Making Workshop",
   "link": "https://tinkerhub.org/events/LO58BVM5PS",
-  "poster": "assets/workshops/lo58bvm5ps.webp"
+  "poster": "assets/workshops/lo58bvm5ps.webp",
+  "room": "Event Hall"
  },
  {
   "day": "2026-12-19",
@@ -96,7 +106,8 @@
   "name": "Charmify",
   "kind": "Clay Charm Making Workshop",
   "link": "https://tinkerhub.org/events/EEFV0IBXQ4",
-  "poster": "assets/workshops/eefv0ibxq4.webp"
+  "poster": "assets/workshops/eefv0ibxq4.webp",
+  "room": "Conference Room"
  },
  {
   "day": "2026-12-19",
@@ -105,7 +116,8 @@
   "name": "Absolute Balloonary",
   "kind": "Balloon Modelling Workshop",
   "link": "https://tinkerhub.org/events/KSDMB5UD3P",
-  "poster": "assets/workshops/ksdmb5ud3p.webp"
+  "poster": "assets/workshops/ksdmb5ud3p.webp",
+  "room": "MakerSpace"
  },
  {
   "day": "2026-12-19",
@@ -114,7 +126,8 @@
   "name": "Strings & Circles",
   "kind": "Guitar Workshop",
   "link": "https://tinkerhub.org/events/GTSUZL5ITG",
-  "poster": "assets/workshops/gtsuzl5itg.webp"
+  "poster": "assets/workshops/gtsuzl5itg.webp",
+  "room": "Event Hall"
  },
  {
   "day": "2026-12-19",
@@ -123,7 +136,8 @@
   "name": "Projection Mapping 101",
   "kind": "Projection Mapping Workshop",
   "link": "https://tinkerhub.org/events/6VY1R33YXI",
-  "poster": "assets/workshops/6vy1r33yxi.webp"
+  "poster": "assets/workshops/6vy1r33yxi.webp",
+  "room": "Event Hall"
  },
  {
   "day": "2026-12-19",
@@ -132,7 +146,8 @@
   "name": "MUKHA - The Art of Becoming",
   "kind": "Mask Making Workshop",
   "link": "https://tinkerhub.org/events/EUFC57MYZ4",
-  "poster": "assets/workshops/eufc57myz4.webp"
+  "poster": "assets/workshops/eufc57myz4.webp",
+  "room": "Conference Room"
  },
  {
   "day": "2026-12-19",
@@ -141,7 +156,8 @@
   "name": "Sparks Fly",
   "kind": "Power Tools Workshop",
   "link": "https://tinkerhub.org/events/F0HC4UWISG",
-  "poster": "assets/workshops/f0hc4uwisg.webp"
+  "poster": "assets/workshops/f0hc4uwisg.webp",
+  "room": "Car Parking"
  },
  {
   "day": "2026-12-20",
@@ -150,6 +166,7 @@
   "name": "Letters from the North Pole",
   "kind": "Acrylic Painting Workshop",
   "link": "https://tinkerhub.org/events/8BH8JSQTEG",
-  "poster": "assets/workshops/8bh8jsqteg.webp"
+  "poster": "assets/workshops/8bh8jsqteg.webp",
+  "room": "MakerSpace"
  }
 ]
