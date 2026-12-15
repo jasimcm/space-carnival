@@ -335,11 +335,27 @@
   .card .go:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
   .card.played time b { color: var(--lime, #61e013); font-weight: 800; }
   .card.played .go { background: var(--ink); color: #fff; }
+  /* tournaments are the side act now: small row cards, poster thumbnail on the left */
+  .events { padding: 40px 24px 64px; }
+  .events-head { margin-bottom: 26px; }
+  .events-head h2 { font-size: clamp(40px, 5vw, 60px); }
+  .events-head p { margin-top: 10px; font-size: 16px; }
+  .card { flex-direction: row; border-radius: 16px; box-shadow: 0 5px 0 var(--ink); }
+  .card img { width: 120px; flex: none; align-self: flex-start; aspect-ratio: 1; border-bottom: 3px solid var(--ink); border-right: 3px solid var(--ink); border-radius: 0 0 12px 0; }
+  .card-body { padding: 12px 14px 14px; min-width: 0; }
+  .card time { font-size: 11.5px; padding: 3px 9px; }
+  .card h3 { margin-top: 8px; font-size: 17px; }
+  .card ul { margin: 6px 0 12px; padding-left: 15px; font-size: 12.5px; line-height: 1.4; }
+  .card li:nth-child(n+2) { display: none; }
+  .card .go { margin-top: auto; padding: 6px 12px; font-size: 13px; border-radius: 10px; box-shadow: 0 3px 0 var(--ink); }
+  .card { --rot: -.6deg; }
+  .card:nth-child(even) { --rot: .6deg; }
+  .card:hover { transform: translateY(-4px) rotate(0deg); box-shadow: 0 8px 0 var(--ink); }
 
   .finale { max-width: 1120px; margin: 56px auto 0; text-align: center; font-weight: 700; font-size: 20px; color: var(--cream); }
   .finale b { color: var(--yellow); }
 
-  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; max-width: 560px; gap: 16px; } }
   @media (max-width: 560px) {
     .events { padding: 56px 16px 48px; }
     .events-head { margin-bottom: 28px; }
@@ -353,7 +369,6 @@
     .card h3 { margin-top: 8px; font-size: 17px; }
     .card ul { margin: 6px 0 12px; padding-left: 15px; font-size: 12.5px; line-height: 1.4; }
     .card li + li { margin-top: 2px; }
-    .card li:nth-child(n+3) { display: none; }
     .card .go { padding: 6px 12px; font-size: 13px; border-radius: 10px; box-shadow: 0 3px 0 var(--ink); }
     .card:hover { transform: rotate(var(--rot)); box-shadow: 0 5px 0 var(--ink); }
   }
