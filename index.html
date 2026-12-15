@@ -295,6 +295,8 @@
   .card .go:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink); }
   .card .go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
   .card .go:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+  .card.played time b { color: var(--lime, #61e013); font-weight: 800; }
+  .card.played .go { background: var(--ink); color: #fff; }
 
   .finale { max-width: 1120px; margin: 56px auto 0; text-align: center; font-weight: 700; font-size: 20px; color: var(--cream); }
   .finale b { color: var(--yellow); }
@@ -408,17 +410,17 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card played">
         <img src="assets/events/men-football.webp" alt="Space Carnival Men's Football Tournament poster" loading="lazy" width="436" height="583">
         <div class="card-body">
-          <time datetime="2026-12-13">Sun · 13 Dec</time>
+          <time datetime="2026-12-13">Sun · 13 Dec · <b>Played</b></time>
           <h3>Men's Football Tournament</h3>
           <ul>
-            <li>6-a-side with 2 rotating subs, 5-minute halves</li>
-            <li>Sign up as a team of 4 or on your own; teams are filled by auction</li>
-            <li>Boots are mandatory</li>
+            <li>The SpaceBar Cup: 8 clubs, squads drafted in a live player auction</li>
+            <li>6-a-side, 5-minute halves on the turf</li>
+            <li>Every result, the league table, squads and player stats are up</li>
           </ul>
-          <a class="go" href="https://www.instagram.com/spacebar_ts/" target="_blank" rel="noopener">Register <span aria-hidden="true">↗</span></a>
+          <a class="go" href="https://tourney.samadmj4.workers.dev/t/spacebar-cup/stats" target="_blank" rel="noopener">Results &amp; stats <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
